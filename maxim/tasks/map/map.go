@@ -302,3 +302,18 @@ func InnerJoin(left map[int]string, right map[int]int) []Row {
 	}
 	return out
 }
+
+// NOTE: 30 1.3
+type Order struct {
+	ID, UserID int
+	Amount     int64
+}
+
+func OrdersByUser(orders []Order) map[int][]Order {
+	out := make(map[int][]Order)
+	for _, v := range orders {
+		out[v.UserID] = append(out[v.UserID], v)
+	}
+
+	return out
+}

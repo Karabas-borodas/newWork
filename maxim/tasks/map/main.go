@@ -67,4 +67,15 @@ func main() {
 	mapsIntInt[5] = 2
 	mapsIntInt[3] = 3
 	fmt.Println(InnerJoin(mapsIntString, mapsIntInt))
+
+	fmt.Println("------30------")
+	atestOrders := []Order{
+		{ID: 101, UserID: 5, Amount: 500}, // Юзер 5
+		{ID: 102, UserID: 2, Amount: 300}, // Юзер 2
+		{ID: 103, UserID: 5, Amount: 150}, // Юзер 5
+		{ID: 104, UserID: 8, Amount: 900}, // Юзер 8
+		{ID: 105, UserID: 2, Amount: 450}, // Юзер 2
+		{ID: 106, UserID: 5, Amount: 700}, // Юзер 5
+	}
+	fmt.Println(OrdersByUser(atestOrders))
 }
