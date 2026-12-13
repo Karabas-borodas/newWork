@@ -91,3 +91,25 @@ func SwapPair(A int, B int) (int, int) {
 	A, B = B, A
 	return A, B
 }
+
+// NOTE:14
+type ClockTime struct {
+	Hour, Minute int
+}
+
+func NormalizeTime(t ClockTime) ClockTime {
+
+	if t.Minute > 59 {
+		t.Hour += t.Minute / 60
+		t.Minute = t.Minute % 60
+		// if t.Hour > 12 {
+		// 	t.Hour = t.Hour % 12
+		// }
+		t.Hour = t.Hour % 12
+		if t.Hour == 0 {
+			t.Hour = 12
+		}
+	}
+	fmt.Println(t)
+	return t
+}

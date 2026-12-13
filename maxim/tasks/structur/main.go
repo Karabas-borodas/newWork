@@ -22,4 +22,10 @@ func main() {
 	r.Heigth = 4
 	r.Width = 5
 	fmt.Println(Area(r))
+	fmt.Println("-----14----")
+	t := ClockTime{Hour: 12, Minute: 60}
+	fmt.Println(NormalizeTime(t))
+	t = ClockTime{Hour: 0, Minute: 120}
+	// t = ClockTime{Hour: 22, Minute: 180}
+	fmt.Println(NormalizeTime(t))
 }
