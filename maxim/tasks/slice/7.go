@@ -497,6 +497,25 @@ func DeleteAndClear[T any](s []T, left, right int) ([]T, error) {
 	return s[:len(s)-count], nil
 }
 
+// TODO:: после созвона 11.12.26
+// NOTE:64
+func CompactAndClear[T any](s []T, keep func(T) bool) []T {
+	// out := make([]T, len(s))
+	count := 0
+	for _, v := range s {
+		if keep(v) == true {
+			// fmt.Println("keep true")
+			s[count] = v
+			count++
+			// fmt.Println(s)
+		}
+	}
+	fmt.Println(s)
+	clear(s[:count])
+	fmt.Println(s)
+	return s[count:]
+}
+
 //NOTE:65 сделать
 
 func main() {
@@ -659,4 +678,17 @@ func main() {
 	// 	"5"}, 1, 2))
 	// fmt.Println(DeleteAndClear([]string{"1", "2", "3", "4",
 	// 	"5"}, 1, 4))
+	// TODO:: после созвона 11.12.26
+	fmt.Println("--------64 ----")
+
+	s1 := []string{"яблоко", "камень", "банан", "кирпич", "вишня", "песок"}
+	keep := func(s string) bool {
+		g := []rune(s)
+		if len(g) < 6 {
+			return true
+		}
+		return false
+	}
+	fmt.Println(CompactAndClear(s1, keep))
+
 }
