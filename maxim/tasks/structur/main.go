@@ -28,4 +28,12 @@ func main() {
 	t = ClockTime{Hour: 0, Minute: 120}
 	// t = ClockTime{Hour: 22, Minute: 180}
 	fmt.Println(NormalizeTime(t))
+	fmt.Println("-----14----")
+	user2 := []User{
+		User{ID: 1, Name: "lox", Age: 18, Email: "423"},
+		User{ID: 2, Name: "lox2", Age: 18, Email: "423"},
+		User{ID: 3, Name: "lox3", Age: 18, Email: "423"},
+		User{ID: 3, Name: "lox4", Age: 18, Email: "423"},
+	}
+	fmt.Println(IndexUsers(user2))
 }

@@ -113,3 +113,10 @@ func NormalizeTime(t ClockTime) ClockTime {
 	fmt.Println(t)
 	return t
 }
+func IndexUsers(users []User) map[int]User {
+	ma := make(map[int]User)
+	for _, v := range users {
+		ma[v.ID] = v
+	}
+	return ma
+}
