@@ -317,6 +317,37 @@ func WordCount(s string) int {
 	return count
 }
 
+// TODO:: после созвона 11.12.26
+// NOTE:25
+type Address struct {
+	City, Street string
+	House        int
+}
+type Person struct {
+	Name    string
+	Address Address
+}
+
+func SameCity(a, b Person) bool {
+	return a.Address.City == b.Address.City
+
+}
+
+// NOTE:27
+type User struct {
+	Name    string
+	Sername string
+}
+
+func RemoveUserByID(users []User, id int) []User {
+	if id > len(users)-1 || id < 0 {
+		return users
+	}
+	copy(users[id:], users[id+1:])
+	users = users[:len(users)-1]
+	clear(users[len(users):])
+	return users
+}
 func main() {
 	var stringers = "Странные дела! Awada Kedawra \n OP musorok ne shey mne SroKK"
 	fmt.Println(stringers)
@@ -354,13 +385,31 @@ func main() {
 	fmt.Println(Join([]string{"р", "1н2", "4"}, "+"))
 	fmt.Println(Join([]string{}, ""))
 	fmt.Println("#21")
-	fmt.Println(EncodeRLE("aaassssddd"))
-	var s string
-	fmt.Println(EncodeRLE("aaassssddddd"))
-	fmt.Println(EncodeRLE("asd"))
-	fmt.Println(EncodeRLE(s))
-	fmt.Println(EncodeRLE("яя"))
+	// fmt.Println(EncodeRLE("aaassssddd"))
+	// var s string
+	// fmt.Println(EncodeRLE("aaassssddddd"))
+	// fmt.Println(EncodeRLE("asd"))
+	// fmt.Println(EncodeRLE(s))
+	// fmt.Println(EncodeRLE("яя"))
 	// fmt.Println("#23")
 	// fmt.Println(WordCount("aa aa aa "))
 	// fmt.Println(WordCount("  aa a a  aa "))
+	fmt.Println("-----#25----")
+	a := Person{Name: "LOX",
+		Address: Address{City: "Yar",
+			Street: "123",
+			House:  3}}
+	b := Person{Name: "LOXushka",
+		Address: Address{City: "Yar",
+			Street: "123",
+			House:  3}}
+	fmt.Println(SameCity(a, b))
+	b = Person{Name: "LOXushka",
+		Address: Address{City: "sYar",
+			Street: "123",
+			House:  3}}
+	fmt.Println(SameCity(a, b))
+	fmt.Println("-----#27----")
+	userStruct := []User{User{Name: "Lox", Sername: "lo"}, User{Name: "as", Sername: "as"}, User{Name: "sa", Sername: "qw"}}
+	fmt.Println(RemoveUserByID(userStruct, 1))
 }
