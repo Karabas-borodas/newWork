@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"math"
 	"strings"
 	"sync"
 	"unicode"
@@ -755,4 +756,24 @@ func TextMetrics(s string) map[string]int {
 	ma["runes"] = countR
 	ma["spaces"] = countA
 	return ma
+}
+
+// NOTE:62 1.1
+type Product struct{ ID, Price, Stock int }
+
+func Cheapest(items []Product) (Product, bool) {
+	if len(items) == 0 {
+		return Product{}, false
+	}
+	id := 0
+	boo := false
+	price := math.MaxInt32
+	for _, v := range items {
+		if v.Price < price && v.Stock > 0 {
+			id = v.ID
+			boo = true
+			price = v.Price
+		}
+	}
+	return items[id], boo
 }

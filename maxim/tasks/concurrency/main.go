@@ -365,4 +365,9 @@ func main() {
 
 	fmt.Println("-----61-----")
 	fmt.Println(TextMetrics(" п п п")) // Выведет: [12 0 3]}
+	fmt.Println("-----62-----")
+	prod := []Product{Product{ID: 0, Price: 3, Stock: 0}, Product{ID: 1, Price: 2, Stock: 2}, Product{ID: 3, Price: 1, Stock: 0}}
+	fmt.Println(Cheapest(prod))
+	prod = nil
+	fmt.Println(Cheapest(prod))
 }
